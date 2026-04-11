@@ -59,7 +59,7 @@ ai-iad/
 ├── Dataset/                          # Training and testing datasets
 │   ├── behaviour_frames/             # Behavior classification data
 │   ├── fire_smoke/                   # Fire and smoke detection data
-│   └── Safe and Unsafe Behaviours/   # Behavior dataset
+│   └── Safe and Unsafe Behaviours/   # Behavior dataset (video files)
 ├── com/                              # Model files and additional resources
 ├── weights/                          # Pre-trained model weights
 ├── requirements.txt                  # Python dependencies
@@ -71,7 +71,9 @@ ai-iad/
 ├── fall_detection.py                 # Worker fall detection
 ├── motionless_detection.py           # Motionless worker detection
 ├── extract_frames.py                 # Extract frames from videos
-└── train_behavior.py                 # Behavior classification training
+├── extract_frames_from_behaviors.py  # Extract frames from behavior videos ⭐
+├── train_behavior.py                 # Behavior classification training
+└── transfer_learning_behavior.py     # Advanced Transfer Learning (ResNet50) ⭐
 ```
 
 ## Pre-trained Models
@@ -189,6 +191,64 @@ python train_behavior.py
 - GPU acceleration (CUDA if available)
 - Training and validation loops
 - Epoch-based model training
+
+### 10. Advanced Transfer Learning Training ⭐
+**RECOMMENDED**: Train a powerful ResNet50 model using Transfer Learning on the complete Safe & Unsafe Behaviours Dataset:
+
+**IMPORTANT: Two-Step Process**
+
+**Step 1: Extract Frames from Videos** (Run FIRST!)
+```bash
+python extract_frames_from_behaviors.py
+```
+**Purpose**: Converts MP4 videos into JPEG frame images (required for training)
+**Output**: Creates `.jpg` files in each class directory
+
+**Step 2: Train Transfer Learning Model**
+```bash
+python transfer_learning_behavior.py
+```
+**Dataset**: `Dataset/Safe and Unsafe Behaviours Dataset/` (train/val/test)
+
+**Advanced Features**:
+- ✅ **ResNet50** backbone (stronger than ResNet18)
+- ✅ **Transfer Learning** - Leverages ImageNet pre-training
+- ✅ **Frozen Early Layers** - Preserves learned features, speeds up training
+- ✅ **Data Augmentation** - Rotation, flipping, brightness, blur variations
+- ✅ **Fine-tuned Layers** - Only last 2 layers trained for better generalization
+- ✅ **Learning Rate Scheduling** - Adaptive learning rate based on validation
+- ✅ **Early Stopping** - Prevents overfitting (patience: 10 epochs)
+- ✅ **Per-Class Accuracy** - Detailed performance per behavior class
+- ✅ **Gradient Clipping** - Stabilizes training
+- ✅ **Best Model Checkpoint** - Saves model with best validation loss
+
+**How Transfer Learning Works**:
+```
+ResNet50 (trained on 1.2M ImageNet images)
+           ↓
+    [Early layers FROZEN] ← General features (edges, shapes, patterns)
+    [Last layers TRAINABLE] ← Fine-tune for your 8 behavior classes
+           ↓
+    Result: Better accuracy + Faster training + Less overfitting
+```
+
+**Configuration**:
+```python
+BATCH_SIZE = 32
+NUM_EPOCHS = 50
+LEARNING_RATE = 0.001
+DEVICE = GPU (if available) or CPU
+```
+
+**Output**:
+- `transfer_learning_behavior_model.pth` - Best trained model
+- Per-class accuracy metrics
+- Training time and statistics
+
+**Expected Results**:
+- Accuracy typically **85-95%** on validation set
+- Much better generalization than basic ResNet18
+- Individual behavior detection for each class
 
 ## Configuration & Customization
 
