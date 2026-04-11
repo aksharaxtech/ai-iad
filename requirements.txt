@@ -1,0 +1,23 @@
+# Computer Vision
+opencv-python==4.13.0.92
+opencv-contrib-python==4.13.0.92
+
+# Deep Learning - TensorFlow & Keras
+tensorflow==2.20.0
+keras>=3.10.0
+
+# Deep Learning - PyTorch
+torch==2.3.0
+torchvision==0.18.0
+torchaudio==2.3.0
+
+# YOLO Object Detection
+ultralytics==8.2.13
+
+# Numerical Computing
+numpy>=1.24.0
+
+# Additional Utilities
+Pillow==10.2.0
+scikit-learn==1.4.2
+matplotlib==3.8.4
