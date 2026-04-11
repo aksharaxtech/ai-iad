@@ -6,10 +6,10 @@ opencv-contrib-python==4.13.0.92
 tensorflow==2.20.0
 keras>=3.10.0
 
-# Deep Learning - PyTorch
-torch==2.3.0
-torchvision==0.18.0
-torchaudio==2.3.0
+# Deep Learning - PyTorch (CUDA 12.4 optimized)
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+torchaudio==2.6.0+cu124
 
 # YOLO Object Detection
 ultralytics==8.2.13
