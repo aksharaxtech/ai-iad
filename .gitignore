@@ -1,0 +1,109 @@
+# ─────────────────────────────────────────────────────────────
+# SafeGuard AI - .gitignore
+# ─────────────────────────────────────────────────────────────
+
+# ── PYTHON ──
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ── VIRTUAL ENVIRONMENTS ──
+benv/
+venv/
+ENV/
+env/
+.venv
+env.bak/
+venv.bak/
+
+# ── IDE & EDITORS ──
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.sublime-project
+.sublime-workspace
+*.code-workspace
+.atom/
+.project
+.pydevproject
+.settings/
+
+# ── MODEL FILES (Large - Should Use Git LFS) ──
+*.pt
+*.pth
+*.onnx
+*.pb
+*.h5
+*.pkl
+models/*.pt
+models/*.pth
+
+# ── LOGS & TEMP ──
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+.cache/
+
+# ── ENVIRONMENT VARIABLES ──
+.env
+.env.local
+.env.*.local
+
+# ── OS FILES ──
+.DS_Store
+Thumbs.db
+*.lnk
+.directory
+
+# ── JUPYTER ──
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+.jupyter/
+
+# ── TESTING ──
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── MISC ──
+*.bak
+*.orig
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+__debug__
+debug/
+
+# ── PROJECT SPECIFIC ──
+# Keep tracking these important files:
+!models/.gitkeep
+!requirements.txt
+!backend/requirements.txt
+!ai_detection/requirements.txt
